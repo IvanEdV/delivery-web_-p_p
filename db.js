@@ -89,11 +89,23 @@ app.post('/api/restaurants/register', async (req, res) => {
         
         const restaurantId = result.rows[0].restaurant_id;
         
+        const updateManagerPasswordQuery = `
+            UPDATE "USER" 
+            SET USER_PASSWORD = $1
+            FROM MANAGER m
+            WHERE "USER".USER_ID = m.USER_ID 
+            AND m.RESTAURANT_ID = $2
+            AND m.MANAGER_ROLE = 'admin'
+        `;
+        
+        await client.query(updateManagerPasswordQuery, [req.body.password, restaurantId]);
+        
         await client.query('COMMIT');
         
         res.json({ 
             success: true, 
-            restaurantId: restaurantId 
+            restaurantId: restaurantId,
+            password: req.body.password
         });
         
     } catch (error) {
