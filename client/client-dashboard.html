@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль - VO Доставка</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles-client.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="#">
+                    <div class="logo-vo">VO</div>
+                    <span>VO Доставка</span>
+                </a>
+                <div class="navbar-text ms-auto me-3 text-white">
+                    <i class="bi bi-person-circle"></i> <span id="clientName">Загрузка...</span>
+                </div>
+                <button class="btn btn-outline-light" id="logoutBtn">
+                    <i class="bi bi-box-arrow-right"></i> Выйти
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container mt-4">
+            <ul class="nav nav-tabs mb-4" id="clientTabs">
+                <li class="nav-item">
+                    <button class="nav-link active" id="restaurants-tab" data-bs-toggle="tab"
+                        data-bs-target="#restaurants" type="button">
+                        <i class="bi bi-shop"></i> Рестораны
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="current-orders-tab" data-bs-toggle="tab"
+                        data-bs-target="#current-orders" type="button">
+                        <i class="bi bi-clock-history"></i> Текущие заказы
+                        <span id="currentOrdersBadge" class="badge-count" style="display: none;">0</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#history"
+                        type="button">
+                        <i class="bi bi-archive"></i> История заказов
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile"
+                        type="button">
+                        <i class="bi bi-gear"></i> Профиль
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="btn btn-gradient" onclick="openCart()">
+                        <i class="bi bi-cart-fill"></i> Перейти в корзину
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <!-- Рестораны -->
+                <div class="tab-pane fade show active" id="restaurants">
+                    <div class="row" id="restaurantsList">
+                        <div class="col-12 text-center">
+                            <div class="spinner-border text-primary-custom">
+                                <span class="visually-hidden">Загрузка...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="current-orders">
+                    <div id="currentOrdersList"></div>
+                </div>
+
+                <div class="tab-pane fade" id="history">
+                    <div id="historyOrdersList"></div>
+                </div>
+
+                <div class="tab-pane fade" id="profile">
+                    <div class="row">
+                        <div class="col-md-6 mx-auto">
+                            <div class="card">
+                                <div class="card-header bg-white border-0 pt-4">
+                                    <h5 class="mb-0"><i class="bi bi-person-badge text-primary-custom"></i> Мои данные
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">Логин</label>
+                                        <input type="text" class="form-control" id="profileLogin" readonly>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Имя</label>
+                                        <input type="text" class="form-control" id="profileName" readonly>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Телефон</label>
+                                        <input type="tel" class="form-control" id="profilePhone" readonly>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="profileEmail" readonly>
+                                    </div>
+                                    <hr>
+                                    <h6><i class="bi bi-geo-alt text-primary-custom"></i> Мои адреса</h6>
+                                    <div id="addressesList"></div>
+                                    <button class="btn btn-outline-primary-custom mt-2" data-bs-toggle="modal"
+                                        data-bs-target="#addAddressModal">
+                                        <i class="bi bi-plus-circle"></i> Добавить адрес
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay" id="cartOverlay"></div>
+        <div class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-cart-fill"></i> Корзина</h5>
+                    <button class="btn-close btn-close-white" id="closeCartBtn"></button>
+                </div>
+            </div>
+            <div class="cart-body" id="cartBody">
+                <div class="empty-state">
+                    <i class="bi bi-basket"></i>
+                    <p>Корзина пуста</p>
+                </div>
+            </div>
+            <div class="cart-footer" id="cartFooter" style="display: none;">
+                <div class="mb-3">
+                    <label class="form-label">Адрес доставки</label>
+                    <select class="form-select" id="cartAddressSelect">
+                        <option value="">Выберите адрес...</option>
+                    </select>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Итого:</strong>
+                    <strong id="cartTotal" class="text-primary-custom">0 ₽</strong>
+                </div>
+                <button class="btn-gradient w-100" id="checkoutBtn">
+                    <i class="bi bi-check-circle"></i> Оформить заказ
+                </button>
+            </div>
+        </div>
+
+        <div class="modal fade" id="restaurantMenuModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="menuRestaurantName"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" id="menuList">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary-custom"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="addAddressModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Добавить адрес доставки</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="addAddressForm">
+                            <div class="mb-3">
+                                <label class="form-label">Город *</label>
+                                <input type="text" class="form-control" id="addrCity" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Улица *</label>
+                                <input type="text" class="form-control" id="addrStreet" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Дом *</label>
+                                        <input type="text" class="form-control" id="addrHouse" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Квартира</label>
+                                        <input type="number" class="form-control" id="addrApartment">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Описание (подъезд, этаж и т.д.)</label>
+                                <textarea class="form-control" id="addrDescription" rows="2"></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                        <button type="button" class="btn btn-gradient" id="saveAddressBtn">Сохранить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="client-script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,187 @@
+:root {
+    --primary-color: #4a6fa5;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --light-bg: #f8f9fa;
+}
+
+body {
+    background-color: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border: none;
+}
+
+.nav-tabs .nav-link.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.dish-card {
+    transition: transform 0.2s;
+    border: 1px solid #dee2e6;
+}
+
+.dish-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.order-card {
+    border-left: 4px solid var(--primary-color);
+}
+
+.order-status-new {
+    border-left-color: var(--warning-color);
+}
+
+.order-status-in-progress {
+    border-left-color: var(--primary-color);
+}
+
+.order-status-ready {
+    border-left-color: var(--success-color);
+}
+
+.order-status-completed {
+    border-left-color: var(--secondary-color);
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.btn-custom {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+.btn-custom:hover {
+    background-color: #3a5a8a;
+    color: white;
+}
+
+.table-responsive {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.badge-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.order-status-new {
+    border-left: 4px solid #ffc107; /* warning color */
+}
+
+.order-status-in-progress {
+    border-left: 4px solid #0d6efd; /* primary color */
+}
+
+.order-status-ready {
+    border-left: 4px solid #198754; /* success color */
+}
+
+.order-status-completed {
+    border-left: 4px solid #6c757d; /* secondary color */
+}
+
+.dish-select {
+    min-width: 200px;
+}
+
+.custom-dish-name {
+    font-size: 0.875rem;
+}
+
+.table-sm td, .table-sm th {
+    padding: 0.5rem;
+    vertical-align: middle;
+}
+
+.table tfoot {
+    background-color: rgba(0,0,0,0.02);
+    font-weight: bold;
+}
+
+#editAllOrderModal .modal-dialog {
+    max-width: 1000px;
+}
+
+#editAllOrderModal .table-responsive {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.dish-count:focus, .dish-price:focus, .dish-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* Стили для страницы отчёта */
+.report-table th {
+    background-color: #f8f9fa;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#reportTable {
+    font-size: 0.9rem;
+}
+
+#reportTable td {
+    vertical-align: middle;
+}
+
+#reportTable .badge {
+    font-size: 0.75rem;
+}
+
+.report-stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.report-stat-card h3 {
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.report-stat-card h6 {
+    opacity: 0.9;
+    font-size: 0.9rem;
+}
+
+.list-group-item.admin-only {
+    display: none;
+}
+
+.bg-warning { background-color: #ffc107 !important; }
+.bg-primary { background-color: #1cc259 !important; }
+.bg-success { background-color: #198754 !important; }
+.bg-info { background-color: #0dcaf0 !important; }
+.bg-danger { background-color: #dc3545 !important; }
+.bg-secondary { background-color: #6c757d !important; }

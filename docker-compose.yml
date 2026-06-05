@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: delivery_postgres
+    environment:
+      POSTGRES_DB: Delivery
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+    networks:
+      - delivery_network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: delivery_backend
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: Delivery
+      DB_USER: postgres
+      DB_PASSWORD: 123
+      PORT: 3000
+    depends_on:
+      - postgres
+    restart: unless-stopped
+    networks:
+      - delivery_network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: delivery_frontend
+    ports:
+      - "10001:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - delivery_network
+
+  client-frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile.client
+    container_name: delivery_client
+    ports:
+      - "10002:3001"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - delivery_network
+
+volumes:
+  postgres_data:
+
+networks:
+  delivery_network:
+    driver: bridge

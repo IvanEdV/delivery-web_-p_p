@@ -1,0 +1,19 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Копируем package.json и package-lock.json
+COPY package*.json ./
+
+# Устанавливаем зависимости
+RUN npm ci --only=production
+
+# Копируем остальные файлы
+COPY db.js .
+COPY script.js .
+COPY styles.css .
+COPY index.html .
+COPY dashboard.html .
+
+# Ждем PostgreSQL и запускаем бэкенд
+CMD ["node", "db.js"]
